@@ -21,8 +21,11 @@ app.use('/api', router);
 app.use(notFound);
 app.use(errorHandler);
 
-app.listen(env.port, () => {
-  console.log(`CoffeeShop API running on http://localhost:${env.port}`);
-});
+// Vercel runtime memanggil default export (Express app) langsung; jangan listen di serverless
+if (process.env.VERCEL !== '1') {
+  app.listen(env.port, () => {
+    console.log(`CoffeeShop API running on http://localhost:${env.port}`);
+  });
+}
 
 export default app;
