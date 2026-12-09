@@ -1,8 +1,5 @@
-CREATE DATABASE IF NOT EXISTS coffeeshop_db
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-
-USE coffeeshop_db;
+-- CoffeeShop schema (jalankan pada database yang sudah dipilih/terkoneksi)
+-- Aiven: jalankan di defaultdb. Lokal: buat coffeeshop_db dulu atau pilih DB di DBeaver.
 
 -- Users (Admin + Customer)
 CREATE TABLE IF NOT EXISTS users (

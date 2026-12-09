@@ -1,4 +1,4 @@
-USE coffeeshop_db;
+-- Jalankan pada database yang sudah dipilih/terkoneksi (defaultdb / coffeeshop_db)
 
 -- Kategori
 INSERT INTO categories (name, description) VALUES

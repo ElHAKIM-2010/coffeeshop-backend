@@ -4,7 +4,7 @@ dotenv.config();
 
 const required = ['DB_HOST', 'DB_USER', 'DB_PASSWORD', 'DB_NAME', 'JWT_SECRET'] as const;
 for (const key of required) {
-  if (!process.env[key]) {
+  if (process.env[key] === undefined) {
     throw new Error(`Environment variable ${key} is required`);
   }
 }
@@ -19,5 +19,7 @@ export const env = {
   dbUser: process.env.DB_USER as string,
   dbPassword: process.env.DB_PASSWORD as string,
   dbName: process.env.DB_NAME as string,
+  sslCa: process.env.SSL_CA || undefined,
+  dbSsl: process.env.DB_SSL !== 'false',
   corsOrigin: process.env.CORS_ORIGIN || '*',
 };
