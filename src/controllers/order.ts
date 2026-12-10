@@ -75,10 +75,6 @@ export async function createOrder(
       })),
     });
 
-    for (const item of validItems) {
-      await MenuModel.decrementStock(item.menuId, item.quantity);
-    }
-
     const order = await OrderModel.findById(orderId);
     const orderItems = await OrderItemModel.findByOrderId(orderId);
 
@@ -160,7 +156,8 @@ export async function updateOrderStatus(
     const order = await OrderModel.findById(id);
     if (!order) throw httpError('Order not found', 404);
 
-    if (status === 'cancelled') {
+    // Kembalikan stok hanya saat pertama kali dibatalkan (hindari restore ganda)
+    if (status === 'cancelled' && order.status !== 'cancelled') {
       const items = await OrderItemModel.findByOrderId(id);
       for (const item of items) {
         await MenuModel.incrementStock(item.menu_id, item.quantity);

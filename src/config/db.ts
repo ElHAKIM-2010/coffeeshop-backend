@@ -17,6 +17,7 @@ const pool = mysql.createPool({
   password: env.dbPassword,
   database: env.dbName,
   ssl: env.dbSsl ? sslOpts : undefined,
+  decimalNumbers: true,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,

@@ -13,6 +13,9 @@ export async function register(
 ) {
   try {
     const { name, email, password, phone } = req.body;
+    if (!name || typeof name !== 'string' || name.trim() === '') throw httpError('Nama wajib diisi', 400);
+    if (!email || typeof email !== 'string' || !email.includes('@')) throw httpError('Email tidak valid', 400);
+    if (!password || typeof password !== 'string' || password.length < 6) throw httpError('Password minimal 6 karakter', 400);
     const existing = await UserModel.findByEmail(email);
     if (existing) throw httpError('Email already registered', 409);
 
@@ -32,6 +35,7 @@ export async function login(
 ) {
   try {
     const { email, password } = req.body;
+    if (!email || !password) throw httpError('Email dan password wajib diisi', 400);
     const user = await UserModel.findByEmail(email);
     if (!user) throw httpError('Invalid email or password', 401);
 

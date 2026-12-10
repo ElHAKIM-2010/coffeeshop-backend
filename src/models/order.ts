@@ -75,6 +75,13 @@ export const OrderModel = {
         )
       );
       await Promise.all(inserts);
+      // Kurangi stok dalam transaksi yang sama agar pesanan + order_items + stok atomic
+      await Promise.all(data.items.map((item) =>
+        conn.execute(
+          `UPDATE menus SET stock = stock - ? WHERE id = ? AND stock >= ?`,
+          [item.quantity, item.menuId, item.quantity]
+        )
+      ));
       return orderId;
     });
   },

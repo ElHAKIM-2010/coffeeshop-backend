@@ -1,5 +1,4 @@
 import { query, execute, transaction } from '../config/db';
-import { OrderModel } from './order';
 
 export interface Payment {
   id: number;
@@ -48,7 +47,7 @@ export const PaymentModel = {
          VALUES (?, ?, ?, ?)`,
         [data.orderId, data.paymentMethod, data.amount, data.transactionReference]
       );
-      await OrderModel.updateStatus(data.orderId, 'confirmed');
+      await conn.execute('UPDATE orders SET status = ? WHERE id = ?', ['confirmed', data.orderId]);
       return;
     });
   },

@@ -9,12 +9,12 @@ INSERT INTO categories (name, description) VALUES
 -- Admin default
 -- Password: admin123 (hash bcrypt)
 INSERT INTO users (name, email, password, phone, role) VALUES
-('Admin CoffeeShop', 'admin@coffeeshop.com', '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '08123456789', 'admin');
+('Admin CoffeeShop', 'admin@coffeeshop.com', '$2a$10$RplIdT1skme9.SgbDws.F.qgJOH6OGHzG0Odc03/Rgb65WuA85b6.', '08123456789', 'admin');
 
 -- Customer default
 -- Password: customer123
 INSERT INTO users (name, email, password, phone, role) VALUES
-('Customer Demo', 'customer@coffeeshop.com', '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '08123456780', 'customer');
+('Customer Demo', 'customer@coffeeshop.com', '$2a$10$WcF2cKB0JSe93VYSwoLKzOyPxa.wMEtwS8bqn7/aabjQ5LzgHmsdy', '08123456780', 'customer');
 
 -- Menu kopi
 INSERT INTO menus (category_id, name, description, price, image, stock, is_available) VALUES
